@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leone Silva • Casa Inteligente</title>
+  <meta name="description" content="Casa Inteligente em Raul Soares - MG. Controle iluminação, ar-condicionado, câmeras, TV e irrigação pelo celular ou por voz.">
+  <meta name="theme-color" content="#091521">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #091521;
+      --bg-mid: #0d2233;
+      --card-bg: rgba(15, 32, 48, 0.72);
+      --card-border: rgba(45, 212, 191, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --gold: #f59e0b;
+      --teal: #14b8a6;
+      --cyan: #2dd4bf;
+      --whatsapp: #25D366;
+      --whatsapp-hover: #1ebe5d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(20, 184, 166, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(14, 116, 144, 0.20) 0%, transparent 50%),
+        linear-gradient(160deg, #07111b 0%, #0d2030 55%, #07131e 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 36px 20px 44px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Linhas sutis de circuito no fundo (mesma estética da frente do cartão) */
+    .circuit-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      overflow: hidden;
+    }
+
+    .circuit-bg svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Cabeçalho igual à frente do cartão */
+    .brand-header {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .logo-mark {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 0 14px rgba(45, 212, 191, 0.22));
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .accent-line {
+      height: 3px;
+      width: 160px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--teal) 60%, transparent 100%);
+    }
+
+    /* Botões principais */
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #16a34a 100%);
+      color: #052e16;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.36);
+    }
+
+    .btn-whatsapp .btn-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+
+    .btn-whatsapp .btn-main {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #042411;
+    }
+
+    .btn-whatsapp .btn-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(4, 36, 17, 0.8);
+    }
+
+    .btn-instagram {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-instagram:hover {
+      transform: translateY(-2px);
+      border-color: rgba(45, 212, 191, 0.4);
+      background: rgba(20, 44, 65, 0.85);
+    }
+
+    /* Card de serviços (espelhando o verso do cartão) */
+    .services-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      backdrop-filter: blur(8px);
+      margin-bottom: 24px;
+    }
+
+    .services-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .services-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .services-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .icon-badge {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+    }
+
+    .icon-badge.warm {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      padding-top: 8px;
+    }
+
+    footer .divider {
+      color: var(--gold);
+      margin: 0 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fundo com linhas sutis de circuito -->
+  <div class="circuit-bg" aria-hidden="true">
+    <svg viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round">
+        <path d="M520 0 V140 L590 210 H720" />
+        <circle cx="724" cy="210" r="4" fill="#091521" />
+        <path d="M620 0 V90 L680 150 H800" />
+        <path d="M800 320 H660 L600 380 V490" />
+        <circle cx="600" cy="495" r="4" fill="#091521" />
+        <path d="M0 760 H120 L180 820 V960" />
+        <circle cx="180" cy="965" r="4" fill="#091521" />
+        <path d="M0 880 H85 L145 940 V1120" />
+        <path d="M800 920 H670 L610 980 V1200" />
+        <circle cx="670" cy="920" r="4" fill="#091521" />
+      </g>
+    </svg>
+  </div>
+
+  <main class="container">
+    <header class="brand-header">
+      <!-- Ícone Casa + Wi-Fi + Lâmpada (identidade do cartão) -->
+      <svg class="logo-mark" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="houseGrad" x1="12" y1="12" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2dd4bf" />
+            <stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
+          <linearGradient id="bulbGrad" x1="56" y1="38" x2="56" y2="66" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fde047" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+        </defs>
+        <!-- Telhado e parede da casa -->
+        <path d="M12 36 L38 14 L52 26 V19 H59 V32 L64 36" stroke="url(#houseGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19 32 V61 H46" stroke="url(#houseGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Ondas de Wi-Fi -->
+        <path d="M27 42 C32.5 36.5 41.5 36.5 47 42" stroke="url(#houseGrad)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M31.5 47.5 C34.8 44.2 39.2 44.2 42.5 47.5" stroke="url(#houseGrad)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="37" cy="53" r="2.5" fill="#2dd4bf"/>
+        <!-- Lâmpada acesa -->
+        <path d="M58 40 C52.5 40 48 44.3 48 49.7 C48 53.3 50 56.3 52.8 58.1 C53.4 58.5 53.8 59.2 53.8 60 V61.5 H62.2 V60 C62.2 59.2 62.6 58.5 63.2 58.1 C66 56.3 68 53.3 68 49.7 C68 44.3 63.5 40 58 40 Z" fill="rgba(245, 158, 11, 0.18)" stroke="url(#bulbGrad)" stroke-width="2.6" stroke-linejoin="round"/>
+        <line x1="54.5" y1="65.5" x2="61.5" y2="65.5" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="56" y1="69" x2="60" y2="69" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+
+      <h1>Leone Silva</h1>
+      <p class="subtitle">Casa Inteligente • Controle pelo celular ou por voz</p>
+      <div class="accent-line"></div>
+    </header>
+
+    <section class="links" aria-label="Links de contato">
+      <!-- Botão WhatsApp -->
+      <a class="btn btn-whatsapp" href="https://wa.me/5531996367757?text=Ol%C3%A1%20Leone!%20Vi%20seu%20cart%C3%A3o%20e%20queria%20saber%20mais%20sobre%20casa%20inteligente." target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="#042411" aria-hidden="true">
+          <path d="M12.031 0C5.395 0 .016 5.385.016 12.029c0 2.124.553 4.195 1.603 6.02L.016 24l6.104-1.603a11.977 11.977 0 0 0 5.911 1.558h.005c6.634 0 12.013-5.386 12.013-12.03S18.665 0 12.031 0zM12.03 21.996h-.004a9.97 9.97 0 0 1-5.083-1.38l-.364-.216-3.774.989.998-3.68-.236-.376a9.97 9.97 0 0 1-1.527-5.304c0-5.503 4.478-9.98 9.989-9.98 2.666 0 5.168 1.037 7.051 2.92 1.884 1.885 2.92 4.385 2.92 7.05 0 5.504-4.477 9.977-9.97 9.977zm5.474-7.48c-.3-.15-1.776-.877-2.052-.977-.275-.1-.476-.15-.676.15-.2.3-.776.977-.952 1.176-.176.2-.351.226-.652.076-1.557-.775-2.73-1.424-3.776-2.925-.226-.35-.026-.525.124-.675.125-.125.301-.35.45-.55.15-.2.2-.325.302-.55.101-.225.051-.425-.024-.575-.076-.15-.676-1.625-.926-2.225-.246-.587-.496-.512-.676-.512-.176 0-.376-.013-.576-.013-.2 0-.526.075-.801.375-.276.3-1.052 1.025-1.052 2.5 0 1.475 1.077 2.9 1.227 3.1.15.2 2.1 3.2 5.077 4.488.71.309 1.264.492 1.693.63.713.226 1.36.194 1.874.118.575-.084 1.776-.725 2.026-1.425.25-.7.25-1.3.176-1.425-.075-.125-.275-.2-.575-.35z"/>
+        </svg>
+        <span class="btn-text">
+          <span class="btn-main">Falar no WhatsApp</span>
+          <span class="btn-sub">(31) 99636-7757</span>
+        </span>
+      </a>
+
+      <!--
+        Quando criar o Instagram, basta descomentar o bloco abaixo e colocar seu @usuario:
+
+      <a class="btn btn-instagram" href="https://instagram.com/SEU_USUARIO" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Ver exemplos no Instagram</span>
+      </a>
+      -->
+    </section>
+
+    <section class="services-card" aria-label="Serviços oferecidos">
+      <h2 class="services-title">O que dá para fazer na sua casa ou comércio:</h2>
+      <ul class="services-list">
+        <li>
+          <span class="icon-badge warm" aria-hidden="true">💡</span>
+          <span>Acender luzes pelo celular, por voz ou com sensores</span>
+        </li>
+        <li>
+          <span class="icon-badge" aria-hidden="true">❄️</span>
+          <span>Ligar o ar-condicionado antes de chegar</span>
+        </li>
+        <li>
+          <span class="icon-badge" aria-hidden="true">📹</span>
+          <span>Câmeras e alertas direto no celular</span>
+        </li>
+        <li>
+          <span class="icon-badge" aria-hidden="true">🌱</span>
+          <span>Irrigar plantas automaticamente (sem precisar lembrar)</span>
+        </li>
+        <li>
+          <span class="icon-badge" aria-hidden="true">📺</span>
+          <span>Controlar TV e outros aparelhos por voz ou celular</span>
+        </li>
+        <li>
+          <span class="icon-badge warm" aria-hidden="true">🤝</span>
+          <span>Ajuda para escolher aparelhos compatíveis e configurar tudo</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      Leone Silva <span class="divider">•</span> Raul Soares - MG
+    </footer>
+  </main>
+
+</body>
+</html>
